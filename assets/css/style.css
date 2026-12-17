@@ -559,6 +559,8 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .hero-stage{min-height:clamp(460px,70vh,600px)}
   .hero-slide::after{background:linear-gradient(180deg,rgba(6,9,13,.5) 0%,rgba(6,9,13,.55) 35%,rgba(6,9,13,.92) 100%)}
   .hero-slide .hero-inner{justify-content:flex-end;padding-bottom:64px}
+  /* 2026-12-18: 모바일에서는 2번 배너(타이어식 굴착기·휠로더)의 굴착기 쪽이 잘리지 않게 오른쪽으로 살짝 이동 */
+  .hero-slide:nth-child(2) img{object-position:64% center}
   .hero-chips{margin-top:20px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .tire-grid{grid-template-columns:1fr;gap:16px}
