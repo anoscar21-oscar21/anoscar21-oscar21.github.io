@@ -296,6 +296,15 @@ svg{display:block}
 .pattern-sizes{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
 .pattern-sizes li{background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--text);letter-spacing:.02em}
 
+/* SOLID 타이어 — 트레드 패턴 5종 */
+.patterns--five{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.patterns--five > .pattern{flex:0 1 calc((100% - 32px)/3);min-width:0}
+.pattern-figure{display:flex;gap:15px;align-items:flex-start;margin-top:2px}
+.pattern--solid .pattern-body{padding-bottom:24px}
+.pattern-figure .tread{width:78px;height:98px;flex:0 0 auto;margin:2px 0 0;border-radius:7px;overflow:hidden;box-shadow:0 5px 12px rgba(11,16,21,.16)}
+.pattern-figure .tread svg{width:100%;height:100%}
+.pattern--solid .pattern-media img{background:#fff}
+
 /* SOLID 타이어 구조 */
 .struct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
 .struct-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
@@ -498,6 +507,7 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .gnb > li > a,.gnb > li > .gnb-btn{padding:10px 10px;font-size:14.5px}
   .brand-text strong{font-size:18px}
   .patterns--3{grid-template-columns:repeat(2,1fr)}
+  .patterns--five > .pattern{flex:0 1 calc((100% - 16px)/2)}
 }
 @media (max-width:1060px){
   .topbar-note{display:none}
@@ -542,6 +552,7 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .struct-grid{grid-template-columns:1fr}
   .ef-grid--3{grid-template-columns:1fr}
   .patterns--3{grid-template-columns:1fr}
+  .patterns--five > .pattern{flex:0 1 100%}
   .pattern-media img{aspect-ratio:16/10}
   table.spec-table--sizes{min-width:860px;font-size:13px}
   table.spec-table--sizes th,table.spec-table--sizes td{padding:9px 7px}
