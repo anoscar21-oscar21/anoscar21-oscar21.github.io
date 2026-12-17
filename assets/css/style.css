@@ -246,6 +246,8 @@ svg{display:block}
 .pg-head .wrap{position:relative;z-index:2}
 .crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#93a0ac;margin:0 0 14px;flex-wrap:wrap}
 .crumb a:hover{color:#fff}
+.crumb-home{display:inline-flex;align-items:center;gap:4px}
+.crumb-home svg{width:13px;height:13px}
 .crumb .sep{color:#5d6a76}
 .crumb span[aria-current]{color:#ff8b7f;font-weight:700}
 .pg-title{font-size:clamp(28px,3.6vw,44px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:0}
