@@ -81,8 +81,8 @@ svg{display:block}
   font-size:15px;font-weight:700;color:#2a333d;letter-spacing:-.01em;white-space:nowrap;transition:.18s;
 }
 .gnb > li > a:hover,.gnb > li > .gnb-btn:hover{color:var(--red);background:var(--red-soft)}
-.gnb > li > a.is-on{color:var(--red)}
-.gnb > li > a.is-on::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;background:var(--red);border-radius:2px}
+.gnb > li > a.is-on,.gnb > li > .gnb-btn.is-on{color:var(--red)}
+.gnb > li > a.is-on::after,.gnb > li > .gnb-btn.is-on::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;background:var(--red);border-radius:2px}
 .gnb .caret{width:9px;height:9px;color:var(--steel)}
 .submenu{
   position:absolute;top:calc(100% + 8px);left:0;min-width:186px;background:#fff;border:1px solid var(--line);
@@ -183,7 +183,10 @@ svg{display:block}
 .sec-desc{margin:14px 0 0;color:var(--muted);font-size:15.5px;max-width:62ch}
 
 /* tire cards */
-.tire-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tire-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.tire-card{grid-column:span 2}
+.tire-card--wide{grid-column:span 3}
+.tire-card--wide .tire-media{aspect-ratio:16/9}
 .tire-card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--char);color:#fff;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
 .tire-link{display:flex;flex-direction:column;flex:1 1 auto;color:inherit}
 .tire-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(11,16,21,.22)}
@@ -266,6 +269,7 @@ svg{display:block}
 .tire-hero figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
 .tire-hero figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
 .tire-hero figure::after{content:"";position:absolute;inset:0;border-radius:var(--radius);border:1px solid rgba(11,16,21,.08)}
+.tire-hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
 
 .sub-head{position:relative;padding-left:19px;margin:0 0 30px;font-size:clamp(19px,2.2vw,26px);font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.32}
 .sub-head::before{content:"";position:absolute;left:0;top:.2em;width:7px;height:1.05em;background:var(--red);border-radius:2px}
@@ -283,6 +287,9 @@ svg{display:block}
 .feature-block{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
 .feature-block figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .feature-block figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.feature-block figure.is-tall img{aspect-ratio:4/5}
+.feature-block--tight{grid-template-columns:.9fr 1.1fr;gap:40px}
+.feature-block--tight figure{max-width:440px;justify-self:center}
 .feature-block h3{font-size:clamp(20px,2.2vw,27px);font-weight:900;letter-spacing:-.03em;color:var(--ink);margin:0 0 16px;line-height:1.3}
 .feature-block p{color:var(--text);font-size:15.5px;line-height:1.85;margin:0 0 22px}
 .dot-list{display:grid;gap:10px;margin:0}
@@ -292,6 +299,9 @@ svg{display:block}
 .note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--red)}
 
 .ef-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ef-grid--3{grid-template-columns:repeat(3,1fr)}
+.sub-head--sm{font-size:clamp(16px,1.7vw,20px)}
+.case-grid--3{grid-template-columns:repeat(3,1fr)}
 .ef-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
 .ef-card .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-weight:900;font-size:14px;margin-bottom:16px}
 .ef-card h4{font-size:18px;font-weight:900;color:var(--ink);margin:0 0 12px;letter-spacing:-.02em}
@@ -471,7 +481,7 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .mobile-cs p{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
   .mobile-cs p b{color:var(--ink)}
 
-  .tire-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .tire-grid{gap:14px}
   .tire-body{padding:18px}
   .case-grid{grid-template-columns:repeat(3,1fr)}
   .visit-grid{grid-template-columns:1fr}
@@ -485,8 +495,13 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .hero-slide .hero-inner{justify-content:flex-end;padding-bottom:64px}
   .hero-chips{margin-top:20px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .tire-grid{grid-template-columns:1fr}
+  .tire-grid{grid-template-columns:1fr;gap:16px}
+  .tire-card,.tire-card--wide{grid-column:auto}
+  .tire-card--wide .tire-media{aspect-ratio:16/9}
   .tire-media{aspect-ratio:16/9}
+  .ef-grid--3{grid-template-columns:1fr}
+  .case-grid--3{grid-template-columns:repeat(2,1fr)}
+  .feature-block figure.is-tall img{aspect-ratio:4/3}
   .case-grid{grid-template-columns:repeat(2,1fr)}
   .tire-hero,.feature-block{grid-template-columns:1fr}
   .tire-hero figure{order:-1}
