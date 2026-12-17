@@ -422,14 +422,27 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 .empty{padding:64px 0;text-align:center;color:var(--muted)}
 
 /* case detail */
-.case-article{border-top:2px solid var(--ink);padding-top:28px}
+.case-article{border-top:2px solid var(--ink);padding-top:28px;max-width:920px;margin:0 auto}
 .case-title{font-size:clamp(21px,2.6vw,31px);font-weight:900;letter-spacing:-.03em;line-height:1.36;color:var(--ink);margin:0 0 16px}
 .case-meta{display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--steel);padding-bottom:22px;border-bottom:1px solid var(--line)}
 .case-meta b{color:var(--text);font-weight:700}
 .case-body{padding:30px 0 8px;font-size:16.5px;line-height:1.95;color:#2f3843}
-.case-body p{margin:0 0 7px}
+.case-body p{margin:0 0 10px}
+.case-body p.is-center{text-align:center}
+.case-body p.is-right{text-align:right}
 .case-body .tags{color:#4b64a8;font-size:14px;line-height:1.85;word-break:break-all}
 .case-body a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
+/* 2026-12-18: 본문 문장 사이사이 들어가는 사진 (옛 사이트처럼) */
+.case-inline-photo{max-width:720px;margin:24px auto 26px;text-align:center}
+.case-inline-photo button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--mist-2);cursor:zoom-in;box-shadow:0 10px 26px rgba(11,16,21,.10)}
+.case-inline-photo button img{width:100%;height:auto;display:block;transition:transform .45s ease}
+.case-inline-photo button:hover img{transform:scale(1.02)}
+.case-inline-photo figcaption{margin-top:10px;font-size:14.5px;line-height:1.68;color:var(--muted)}
+.case-inline-photo figcaption strong{font-weight:600;color:var(--muted)}
+.case-inline-photo .case-photo-ext{display:inline-block;margin-top:12px;padding:8px 17px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.01em;text-decoration:none;transition:background .2s}
+.case-inline-photo .case-photo-ext:hover{background:var(--red)}
+.case-inline-photo + .case-inline-photo{margin-top:-12px}
+.case-inline-photo:last-child{margin-bottom:6px}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:26px 0 8px}
 .photo-grid button{padding:0;border-radius:10px;overflow:hidden;background:var(--mist-2);display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--line)}
 .photo-grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
@@ -636,6 +649,12 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .board-table td.subject a{font-size:14px}
   .board-table .date-col{white-space:nowrap;font-size:12px}
   .photo-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .case-body{padding-top:22px;font-size:15.5px;line-height:1.85}
+  .case-body p{margin:0 0 8px}
+  .case-inline-photo{margin:18px auto 20px;border-radius:10px}
+  .case-inline-photo button{border-radius:10px}
+  .case-inline-photo figcaption{margin-top:8px;font-size:13.5px}
+  .case-inline-photo + .case-inline-photo{margin-top:-10px}
   .chart-body{padding:8px}
   .foot-grid{grid-template-columns:1fr}
   .foot{padding:42px 0 28px}
