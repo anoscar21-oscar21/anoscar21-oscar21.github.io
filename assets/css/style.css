@@ -161,14 +161,15 @@ svg{display:block}
 .hero-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);padding:0;transition:.25s}
 .hero-dots button.is-active{width:26px;border-radius:6px;background:var(--red)}
 
-/* stats */
+/* stats — 2026-12-18: 누적 작업사례 | 누적 조회수 | 현장 작업사진 3등분 */
 .stats{background:#fff;border-bottom:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr)}
-.stats-grid > div{padding:32px 20px;text-align:center;border-left:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats-grid > div{padding:32px 20px;text-align:center;border-left:1px solid var(--line);min-width:0}
 .stats-grid > div:first-child{border-left:0}
-.stats-grid strong{display:inline-block;font-size:clamp(24px,2.8vw,42px);font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1}
+.stats-grid strong{display:inline-block;font-size:clamp(24px,2.8vw,42px);font-weight:900;color:var(--ink);letter-spacing:-.04em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats-grid strong b{font-weight:inherit;letter-spacing:inherit}
 .stats-grid strong em{font-style:normal;font-size:13px;font-weight:800;color:var(--red);margin-left:3px;letter-spacing:0}
-.stats-grid span{display:block;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.stats-grid span{display:block;margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap}
 
 /* ---------------------------------------------------------------- sections */
 .section{padding:78px 0}
@@ -562,7 +563,10 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   /* 2026-12-18: 모바일에서는 2번 배너(타이어식 굴착기·휠로더)의 굴착기 쪽이 잘리지 않게 오른쪽으로 살짝 이동 */
   .hero-slide:nth-child(2) img{object-position:64% center}
   .hero-chips{margin-top:20px}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .stats-grid > div{padding:24px 10px}
+  .stats-grid strong{font-size:clamp(20px,3.2vw,30px)}
+  .stats-grid span{font-size:12px;margin-top:8px}
   .tire-grid{grid-template-columns:1fr;gap:16px}
   .tire-card{grid-column:auto}
   .tire-media{aspect-ratio:16/9}
@@ -587,6 +591,11 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 @media (max-width:600px){
   .wrap{padding:0 16px}
   body{font-size:15px}
+  /* 2026-12-18: 3등분 통계 — 좁은 화면에서도 3열 유지, 숫자·라벨 겹침 없이 */
+  .stats-grid > div{padding:20px 6px}
+  .stats-grid strong{font-size:clamp(15px,4.5vw,22px);letter-spacing:-.05em}
+  .stats-grid strong em{font-size:10.5px;margin-left:2px}
+  .stats-grid span{font-size:11px;margin-top:7px;letter-spacing:0}
   :root{--head-h:62px}
   .brand-mark{width:34px;height:34px}
   .brand-text strong{font-size:16.5px}

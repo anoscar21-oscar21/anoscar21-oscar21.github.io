@@ -5,6 +5,68 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  /* ---------------------------------------------------------- 누적 조회수 카운터
+     2026-12-18: 옛 atsolid.com 작업사례 229건 조회수 합계(BASE)에서 이어서 올라가게.
+     abacus(https://jasoncameron.dev/abacus/) — CORS *, 무료, 키 발급 없음.
+     · 사이트 전체(site-views): 모든 페이지를 열 때 1회 → 메인 '누적 조회수' = BASE + 값
+     · 작업사례별(case-{num}): 상세 페이지를 열 때 1회 → '조회' = 그 글 기존 조회수 + 값
+       (목록 페이지는 API를 229번 부르지 않고, 저장된 기본값 또는 이 브라우저에서 마지막에 본 값을 씀)
+     · 실패/차단(광고 차단기·오프라인): 서버가 그린 숫자를 그대로 둔다 */
+  var COUNTER_NS = document.body.getAttribute('data-counter-ns') || 'atsolid';
+  var COUNTER_TOTAL = document.body.getAttribute('data-counter-total') || 'site-views';
+  var COUNTER_API = 'https://abacus.jasoncameron.dev';
+  var COUNTER_STORE = 'atsolid.view.';
+
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function counterHit(key, done) {
+    try {
+      var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+      fetch(COUNTER_API + '/hit/' + COUNTER_NS + '/' + key, {
+        method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined,
+        headers: { 'Accept': 'application/json' }
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        var val = parseInt(data && data.value, 10);
+        if (isNaN(val)) return;
+        done(val);
+      }).catch(function () { if (timer) clearTimeout(timer); /* 서버 숫자 그대로 */ });
+    } catch (e) { /* fetch 미지원 브라우저 — 서버 숫자 그대로 */ }
+  }
+
+  /* 사이트 전체 — 메인 통계 칸이 있을 때만 그리지만, 세는 건 모든 페이지에서 한다 */
+  var viewEl = $('.js-view-count');
+  counterHit(COUNTER_TOTAL, function (val) {
+    if (!viewEl) return;
+    var base = parseInt(viewEl.getAttribute('data-base'), 10) || 0;
+    if (base + val > 0) viewEl.textContent = fmtNum(base + val);
+  });
+
+  /* 작업사례 상세 — 그 글 조회수 1 증가 */
+  var caseEl = $('.js-case-views');
+  if (caseEl) {
+    var caseNum = caseEl.getAttribute('data-num');
+    var caseBase = parseInt(caseEl.getAttribute('data-base'), 10) || 0;
+    counterHit('case-' + caseNum, function (val) {
+      var num = caseBase + val;
+      caseEl.textContent = fmtNum(num);
+      try { localStorage.setItem(COUNTER_STORE + caseNum, String(num)); } catch (e) {}
+    });
+  }
+
+  /* 목록에서 쓸 마지막으로 본 조회수 (네트워크 호출 없이 localStorage만) */
+  function cachedViews(num, fallback) {
+    try {
+      var v = parseInt(localStorage.getItem(COUNTER_STORE + num), 10);
+      if (!isNaN(v) && v > 0) return fmtNum(v);
+    } catch (e) {}
+    return fallback;
+  }
+
   /* ---------------------------------------------------------- sticky header */
   var mast = $('.mast');
   if (mast) {
@@ -261,7 +323,7 @@
         html += '<td>' + (r.notice ? '<span class="badge">공지</span>' : esc(r.no)) + '</td>';
         html += '<td class="subject"><a href="' + r.num + '.html">' + esc(r.title) + '</a>' + (r.photos ? '<span class="ph">사진</span>' : '') + '</td>';
         html += '<td class="date-col">' + esc(r.date) + '</td>';
-        html += '<td class="hit-col">' + esc(r.views) + '</td>';
+        html += '<td class="hit-col">' + esc(cachedViews(r.num, r.views)) + '</td>';
         html += '</tr>';
       });
       if (!slice.length) html = '<tr><td colspan="4" class="empty">검색 결과가 없습니다. 다른 검색어로 찾아보세요.</td></tr>';
