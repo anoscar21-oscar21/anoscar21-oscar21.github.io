@@ -284,6 +284,41 @@ svg{display:block}
 .pattern h4{font-size:19px;font-weight:900;letter-spacing:.08em;color:var(--ink);margin:0 0 6px}
 .pattern p{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0}
 
+/* 휠로더 타이어 — 트레드 패턴 카드(사진) */
+.patterns--3{grid-template-columns:repeat(3,1fr)}
+.pattern--tire{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pattern-media{background:#fff;border-bottom:1px solid var(--line)}
+.pattern-media img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.pattern--tire .pattern-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1 1 auto}
+.pattern-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pattern-head h4{margin:0;font-size:21px;font-weight:900;letter-spacing:.06em;color:var(--ink);line-height:1.1}
+.pattern-head .tra{background:var(--char);color:#fff;font-size:11px;font-weight:800;letter-spacing:.09em;padding:4px 8px;border-radius:5px;white-space:nowrap}
+.pattern--tire .pattern-role{font-size:12.5px;font-weight:800;color:var(--red);letter-spacing:.01em;margin:0 0 8px}
+.pattern--tire .pattern-desc{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0}
+.pattern-sizes{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
+.pattern-sizes li{background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--text);letter-spacing:.02em}
+
+/* 휠로더 타이어 — 규격표 */
+.spec-block{margin-top:34px}
+.spec-block:first-of-type{margin-top:0}
+.spec-block h3{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;letter-spacing:.05em;color:var(--ink);margin:0 0 4px}
+.spec-block h3 span{background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:5px}
+.spec-block-note{font-size:13px;color:var(--muted);margin:0 0 12px}
+table.spec-table--sizes{min-width:980px;font-size:13.5px}
+table.spec-table--sizes th{white-space:nowrap}
+table.spec-table--sizes th,table.spec-table--sizes td{word-break:keep-all;overflow-wrap:normal}
+table.spec-table--sizes th,table.spec-table--sizes td{padding:11px 10px}
+table.spec-table--sizes thead th span{display:block;font-size:10.5px;font-weight:600;color:#9aa6b2;letter-spacing:.02em;margin-top:2px}
+table.spec-table--sizes tbody tr:nth-child(even){background:transparent}
+table.spec-table--sizes tbody tr.grp-start td{border-top:1px solid var(--line-2)}
+table.spec-table--sizes tbody tr:first-child td{border-top:0}
+table.spec-table--sizes td.size{font-weight:900;color:var(--ink);font-size:14.5px;white-space:nowrap;background:#fafbfc}
+table.spec-table--sizes td.tread{font-weight:800;color:var(--ink);background:#fafbfc}
+table.spec-table--sizes td.tra-code{font-weight:800;color:var(--red)}
+table.spec-table--sizes td.li{font-weight:700;color:var(--ink);white-space:nowrap}
+table.spec-table--sizes td.rim{white-space:nowrap;color:var(--muted)}
+.spec-note{font-size:13px;color:var(--muted);margin:0 0 18px}
+
 .feature-block{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
 .feature-block figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .feature-block figure img{width:100%;aspect-ratio:16/11;object-fit:cover}
@@ -457,6 +492,7 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 @media (max-width:1180px){
   .gnb > li > a,.gnb > li > .gnb-btn{padding:10px 10px;font-size:14.5px}
   .brand-text strong{font-size:18px}
+  .patterns--3{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:1060px){
   .topbar-note{display:none}
@@ -500,6 +536,10 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .tire-card--wide .tire-media{aspect-ratio:16/9}
   .tire-media{aspect-ratio:16/9}
   .ef-grid--3{grid-template-columns:1fr}
+  .patterns--3{grid-template-columns:1fr}
+  .pattern-media img{aspect-ratio:16/10}
+  table.spec-table--sizes{min-width:860px;font-size:13px}
+  table.spec-table--sizes th,table.spec-table--sizes td{padding:9px 7px}
   .case-grid--3{grid-template-columns:repeat(2,1fr)}
   .feature-block figure.is-tall img{aspect-ratio:4/3}
   .case-grid{grid-template-columns:repeat(2,1fr)}
