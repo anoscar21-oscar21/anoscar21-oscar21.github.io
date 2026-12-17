@@ -480,6 +480,19 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 .sns-name{line-height:1}
 .drawer-sns{display:none}
 
+/* 메인 통계 줄 아래 SNS 아이콘 줄 (유튜브·네이버 블로그·인스타그램) */
+.sns-band{background:#fff;padding:24px 0 0}
+.sns-band-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.sns-round{
+  display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line-2);background:#fff;color:var(--muted);
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.sns-round svg{width:21px;height:21px}
+.sns-round:hover,.sns-round:focus-visible{color:var(--red);border-color:var(--red);background:var(--red-soft);box-shadow:var(--shadow-sm)}
+.sns-round:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sns-band + .section{padding-top:46px}
+
 /* ---------------------------------------------------------------- lightbox */
 .lightbox{position:fixed;inset:0;z-index:500;display:none;flex-direction:column;background:rgba(8,11,15,.95)}
 .lightbox.is-open{display:flex}
@@ -620,6 +633,11 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .foot-sns-list{gap:8px}
   .sns-btn{padding:8px 12px 8px 10px;font-size:12px}
   .sns-btn svg{width:16px;height:16px}
+  .sns-band{padding:18px 0 0}
+  .sns-band-row{gap:10px}
+  .sns-round{width:44px;height:44px}
+  .sns-round svg{width:20px;height:20px}
+  .sns-band + .section{padding-top:36px}
   .pager a,.pager b,.pager span{min-width:36px;height:36px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
