@@ -217,16 +217,8 @@ svg{display:block}
 .case-info time{font-size:11.5px;font-weight:700;color:var(--steel);letter-spacing:.06em}
 .case-info h3{margin:7px 0 0;font-size:14px;line-height:1.5;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* visit + cs */
-.visit-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start}
-.office-list{display:grid;gap:12px}
-.office{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.office-ico{width:40px;height:40px;border-radius:10px;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center}
-.office-ico svg{width:20px;height:20px}
-.office b{display:block;font-size:15.5px;color:var(--ink);font-weight:800;margin-bottom:3px}
-.office span{font-size:13.5px;color:var(--muted)}
-.office a{font-size:13px;font-weight:800;color:var(--red);white-space:nowrap;border-bottom:1px solid transparent}
-.office a:hover{border-color:var(--red)}
+/* customer center band */
+.cs-band{max-width:640px;margin:0 auto}
 .cs-panel{position:relative;overflow:hidden;background:var(--char);color:#fff;border-radius:var(--radius);padding:32px 30px 34px}
 .cs-panel::before{content:"";position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(214,40,40,.35),transparent 70%)}
 .cs-panel h3{font-size:15px;font-weight:800;letter-spacing:.16em;color:#ff8b7f;margin:0 0 14px;text-transform:uppercase}
@@ -400,19 +392,6 @@ table.spec-table .ex{display:inline-block;font-weight:900;color:var(--ink);font-
 table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font-size:13.5px}
 
 /* ---------------------------------------------------------------- location */
-.loc-lead{font-size:16.5px;color:var(--muted);margin:0 0 30px;max-width:70ch}
-.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.loc-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
-.loc-card h3{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:900;color:var(--ink);margin:0 0 16px}
-.loc-card h3::before{content:"";width:6px;height:18px;background:var(--red);border-radius:2px}
-.loc-card dl{display:grid;grid-template-columns:44px 1fr;gap:8px 10px;margin:0 0 20px;font-size:14px}
-.loc-card dt{color:var(--steel);font-weight:700;font-size:12.5px;letter-spacing:.02em}
-.loc-card dd{margin:0;color:var(--ink);font-weight:500;line-height:1.6}
-.loc-card dd a:hover{color:var(--red)}
-.loc-card .btn-line{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:8px;padding:9px 15px;font-size:13px;font-weight:800;color:var(--ink);transition:.2s}
-.loc-card .btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.loc-card .btn-line svg{width:13px;height:13px}
-.loc-map-note{margin:22px 0 0;font-size:13px;color:var(--muted)}
 
 /* ---------------------------------------------------------------- cases board */
 .board-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 20px}
@@ -484,6 +463,23 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 .foot-bottom .top-link:hover{color:#fff}
 .foot-bottom svg{width:13px;height:13px}
 
+/* SNS 바로가기 버튼 (푸터·모바일 메뉴 공통) */
+.foot-sns{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 0 22px;border-bottom:1px solid #212a34}
+.foot-sns h4{margin:0;flex:0 0 auto}
+.foot-sns-list{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sns-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 12px;border-radius:999px;
+  border:1px solid #2b3641;background:rgba(255,255,255,.03);color:#a6b1bc;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.sns-btn svg{width:17px;height:17px;flex:0 0 auto;color:#8e9aa6;transition:color .2s}
+.sns-btn:hover,.sns-btn:focus-visible{color:#fff;border-color:var(--red);background:rgba(214,40,40,.16);box-shadow:0 6px 18px rgba(214,40,40,.18)}
+.sns-btn:hover svg,.sns-btn:focus-visible svg{color:#ff6060}
+.sns-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sns-name{line-height:1}
+.drawer-sns{display:none}
+
 /* ---------------------------------------------------------------- lightbox */
 .lightbox{position:fixed;inset:0;z-index:500;display:none;flex-direction:column;background:rgba(8,11,15,.95)}
 .lightbox.is-open{display:flex}
@@ -531,11 +527,17 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .mobile-cs .btn{width:100%}
   .mobile-cs p{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
   .mobile-cs p b{color:var(--ink)}
+  .drawer-sns{display:block;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .drawer-sns-title{margin:0 0 12px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .drawer-sns-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .drawer-sns .sns-btn{flex-direction:column;gap:6px;padding:12px 4px;border-radius:12px;border-color:var(--line);background:var(--mist);color:var(--text);font-size:11.5px}
+  .drawer-sns .sns-btn svg{width:20px;height:20px;color:var(--muted)}
+  .drawer-sns .sns-btn:hover,.drawer-sns .sns-btn:focus-visible{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+  .drawer-sns .sns-btn:hover svg,.drawer-sns .sns-btn:focus-visible svg{color:var(--red)}
 
   .tire-grid{gap:14px}
   .tire-body{padding:18px}
   .case-grid{grid-template-columns:repeat(3,1fr)}
-  .visit-grid{grid-template-columns:1fr}
   .tire-hero{gap:30px}
   .feature-block{gap:28px}
 }
@@ -561,7 +563,6 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .case-grid{grid-template-columns:repeat(2,1fr)}
   .tire-hero,.feature-block{grid-template-columns:1fr}
   .tire-hero figure{order:-1}
-  .loc-grid{grid-template-columns:1fr}
   .ef-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
   .foot-brand{grid-column:1/-1}
@@ -598,8 +599,6 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .case-grid{gap:12px}
   .case-info{padding:11px 12px 14px}
   .case-info h3{font-size:13px}
-  .office{grid-template-columns:auto 1fr;padding:16px}
-  .office a{grid-column:1/-1;justify-self:start;margin-top:6px}
   .cs-panel{padding:26px 22px 28px}
   .pg-head{padding:44px 0 36px}
   .board-top{flex-direction:column;align-items:stretch}
@@ -616,6 +615,11 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .chart-body{padding:8px}
   .foot-grid{grid-template-columns:1fr}
   .foot{padding:42px 0 28px}
+  .foot-sns{gap:0;padding:20px 0}
+  .foot-sns h4{flex-basis:100%;margin:0 0 12px}
+  .foot-sns-list{gap:8px}
+  .sns-btn{padding:8px 12px 8px 10px;font-size:12px}
+  .sns-btn svg{width:16px;height:16px}
   .pager a,.pager b,.pager span{min-width:36px;height:36px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
