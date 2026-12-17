@@ -184,9 +184,7 @@ svg{display:block}
 
 /* tire cards */
 .tire-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-.tire-card{grid-column:span 2}
-.tire-card--wide{grid-column:span 3}
-.tire-card--wide .tire-media{aspect-ratio:16/9}
+.tire-card{grid-column:span 3}
 .tire-card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--char);color:#fff;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
 .tire-link{display:flex;flex-direction:column;flex:1 1 auto;color:inherit}
 .tire-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(11,16,21,.22)}
@@ -297,6 +295,13 @@ svg{display:block}
 .pattern--tire .pattern-desc{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0}
 .pattern-sizes{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
 .pattern-sizes li{background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;color:var(--text);letter-spacing:.02em}
+
+/* SOLID 타이어 구조 */
+.struct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.struct-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
+.struct-card > span{display:block;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--red);margin-bottom:10px}
+.struct-card h4{font-size:17px;font-weight:900;letter-spacing:-.01em;color:var(--ink);margin:0 0 8px}
+.struct-card p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0}
 
 /* 휠로더 타이어 — 규격표 */
 .spec-block{margin-top:34px}
@@ -532,9 +537,9 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .hero-chips{margin-top:20px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .tire-grid{grid-template-columns:1fr;gap:16px}
-  .tire-card,.tire-card--wide{grid-column:auto}
-  .tire-card--wide .tire-media{aspect-ratio:16/9}
+  .tire-card{grid-column:auto}
   .tire-media{aspect-ratio:16/9}
+  .struct-grid{grid-template-columns:1fr}
   .ef-grid--3{grid-template-columns:1fr}
   .patterns--3{grid-template-columns:1fr}
   .pattern-media img{aspect-ratio:16/10}
