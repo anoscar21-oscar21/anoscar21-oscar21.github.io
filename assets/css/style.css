@@ -651,6 +651,13 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .sns-band + .section{padding-top:36px}
   .pager a,.pager b,.pager span{min-width:36px;height:36px;font-size:13px}
 }
+/* 2026-12-18: 320px급 작은 폰 — 통계 3칸 숫자가 칸을 넘지 않게 한 단계 더 줄임 */
+@media (max-width:380px){
+  .stats-grid > div{padding:18px 4px}
+  .stats-grid strong{font-size:clamp(13px,4.1vw,19px)}
+  .stats-grid strong em{font-size:9.5px;margin-left:1px}
+  .stats-grid span{font-size:10px;margin-top:6px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero-slide{transition:none}
