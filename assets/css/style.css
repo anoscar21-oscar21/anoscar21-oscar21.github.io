@@ -115,22 +115,25 @@ svg{display:block}
 .hero-slide::after{
   content:"";position:absolute;inset:0;
   background:
-    linear-gradient(93deg,rgba(6,9,13,.94) 0%,rgba(6,9,13,.82) 38%,rgba(6,9,13,.35) 72%,rgba(6,9,13,.15) 100%),
-    linear-gradient(180deg,rgba(6,9,13,.35) 0%,rgba(6,9,13,0) 30%,rgba(6,9,13,.35) 100%);
+    linear-gradient(90deg,rgba(6,9,13,.74) 0%,rgba(6,9,13,.62) 18%,rgba(6,9,13,.42) 32%,rgba(6,9,13,.18) 46%,rgba(6,9,13,.04) 58%,rgba(6,9,13,0) 68%),
+    linear-gradient(180deg,rgba(6,9,13,.10) 0%,rgba(6,9,13,0) 18%,rgba(6,9,13,0) 82%,rgba(6,9,13,.22) 100%);
 }
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:inherit;padding-top:56px;padding-bottom:76px}
 .hero-slide .hero-inner{position:absolute;inset:0;z-index:2}
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:11.5px;font-weight:800;
-  letter-spacing:.24em;color:#ff9a90;text-transform:uppercase;
+  letter-spacing:.24em;color:#ffb0a7;text-transform:uppercase;
+  text-shadow:0 1px 6px rgba(6,9,13,.85),0 1px 2px rgba(6,9,13,.7);
 }
 .hero-eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
 .hero-title{
   font-size:clamp(29px,4.3vw,56px);font-weight:900;line-height:1.16;letter-spacing:-.035em;
   color:#fff;margin:0 0 20px;max-width:15em;
+  text-shadow:0 2px 16px rgba(6,9,13,.55),0 1px 2px rgba(6,9,13,.4);
 }
 .hero-title em{font-style:normal;color:#ff6a5c}
-.hero-sub{max-width:600px;color:#c6cfd8;font-size:clamp(14px,1.15vw,16.5px);line-height:1.8;margin:0}
+.hero-sub{max-width:600px;color:#f1f5f9;font-size:clamp(14px,1.15vw,16.5px);line-height:1.8;margin:0;
+  text-shadow:0 1px 3px rgba(6,9,13,.85),0 0 16px rgba(6,9,13,.55);}
 /* 2026-12-18: 히어로 4개 항목(전국 출장장착·휴일 예약작업·택배발송·폐타이어 수거)이 버튼처럼 보이지 않게
    테두리·배경 상자를 없애고 밝은 텍스트 목록으로 표시 (아래 전화 상담/작업사례 버튼과 구분) */
 .hero-chips{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none}
@@ -162,6 +165,37 @@ svg{display:block}
 .hero-dots{position:absolute;left:0;right:0;bottom:26px;z-index:4;display:flex;justify-content:center;gap:7px}
 .hero-dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);padding:0;transition:.25s}
 .hero-dots button.is-active{width:26px;border-radius:6px;background:var(--red)}
+
+/* 2026-12-18: 히어로 배너와 통계 줄 사이 — SOLID 규격 · TIRE 규격 바로가기 버튼 2개 */
+.spec-links{background:#fff;padding:20px 0;border-bottom:1px solid var(--line)}
+.spec-links-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.spec-link{
+  display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 18px;min-width:0;
+  border:1.5px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);
+  box-shadow:0 6px 18px rgba(11,16,21,.06);
+  transition:border-color .2s,background .2s,box-shadow .2s,transform .2s;
+}
+.spec-link-ico{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:10px;background:var(--ink);color:#fff;
+  transition:background .2s;
+}
+.spec-link-ico svg{width:22px;height:22px}
+.spec-link-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.spec-link-txt strong{font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transition:color .2s}
+.spec-link-txt small{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.spec-link-go{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;background:var(--red-soft);color:var(--red);
+  transition:background .2s,color .2s,transform .2s;
+}
+.spec-link-go svg{width:17px;height:17px}
+.spec-link:hover,.spec-link:focus-visible{border-color:var(--red);background:var(--red-soft);box-shadow:0 12px 28px rgba(214,40,40,.16);transform:translateY(-1px)}
+.spec-link:hover .spec-link-ico,.spec-link:focus-visible .spec-link-ico{background:var(--red)}
+.spec-link:hover .spec-link-txt strong,.spec-link:focus-visible .spec-link-txt strong{color:var(--red)}
+.spec-link:hover .spec-link-go,.spec-link:focus-visible .spec-link-go{background:var(--red);color:#fff;transform:translateX(3px)}
+.spec-link:active{transform:translateY(0) scale(.985)}
+.spec-link:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* stats — 2026-12-18: 누적 작업사례 | 누적 조회수 | 현장 작업사진 3등분 */
 .stats{background:#fff;border-bottom:1px solid var(--line)}
@@ -573,11 +607,12 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 @media (max-width:860px){
   .section{padding:56px 0}
   .hero-stage{min-height:clamp(460px,70vh,600px)}
-  .hero-slide::after{background:linear-gradient(180deg,rgba(6,9,13,.5) 0%,rgba(6,9,13,.55) 35%,rgba(6,9,13,.92) 100%)}
+  .hero-slide::after{background:linear-gradient(180deg,rgba(6,9,13,.12) 0%,rgba(6,9,13,.20) 30%,rgba(6,9,13,.62) 66%,rgba(6,9,13,.88) 100%)}
   .hero-slide .hero-inner{justify-content:flex-end;padding-bottom:64px}
   /* 2026-12-18: 모바일에서는 2번 배너(타이어식 굴착기·휠로더)의 굴착기 쪽이 잘리지 않게 오른쪽으로 살짝 이동 */
   .hero-slide:nth-child(2) img{object-position:64% center}
   .hero-chips{margin-top:20px}
+  .spec-link-txt strong{font-size:17px}
   .stats-grid{grid-template-columns:repeat(3,1fr)}
   .stats-grid > div{padding:24px 10px}
   .stats-grid strong{font-size:clamp(20px,3.2vw,30px)}
@@ -634,6 +669,15 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .hero-chips{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:20px}
   .hero-chips li{font-size:13px;letter-spacing:0;white-space:nowrap}
   .hero-chips li::before{width:5px;height:5px;margin-right:7px}
+  .spec-links{padding:14px 0}
+  .spec-links-grid{gap:10px}
+  .spec-link{gap:9px;min-height:60px;padding:10px 12px;border-radius:12px}
+  .spec-link-ico{width:34px;height:34px;border-radius:9px}
+  .spec-link-ico svg{width:18px;height:18px}
+  .spec-link-txt strong{font-size:15px}
+  .spec-link-txt small{margin-top:3px;font-size:11px}
+  .spec-link-go{width:26px;height:26px}
+  .spec-link-go svg{width:14px;height:14px}
   .section{padding:44px 0}
   .sec-title{font-size:23px}
   .stats-grid strong{font-size:24px}
@@ -676,11 +720,19 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .pager a,.pager b,.pager span{min-width:36px;height:36px;font-size:13px}
 }
 /* 2026-12-18: 320px급 작은 폰 — 통계 3칸 숫자가 칸을 넘지 않게 한 단계 더 줄임 */
+@media (max-width:480px){
+  /* 좁은 폰: 버튼 2칸에 글자가 넘치지 않게 화살표 원은 숨기고 아이콘·글자만 */
+  .spec-link-go{display:none}
+}
 @media (max-width:380px){
   .stats-grid > div{padding:18px 4px}
   .stats-grid strong{font-size:clamp(13px,4.1vw,19px)}
   .stats-grid strong em{font-size:9.5px;margin-left:1px}
   .stats-grid span{font-size:10px;margin-top:6px}
+  .spec-link{gap:7px;padding:10px 8px}
+  .spec-link-ico{width:30px;height:30px}
+  .spec-link-txt strong{font-size:13.5px}
+  .spec-link-txt small{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
