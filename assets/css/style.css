@@ -23,7 +23,7 @@
   --shadow:0 18px 44px rgba(11,16,21,.10);
   --shadow-sm:0 8px 22px rgba(11,16,21,.07);
   --font:"Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --head-h:74px;
+  --head-h:88px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -44,19 +44,8 @@ svg{display:block}
 .skip{position:absolute;left:-9999px;top:0;z-index:400;background:var(--red);color:#fff;padding:12px 18px;font-weight:700}
 .skip:focus{left:10px;top:10px}
 
-/* ---------------------------------------------------------------- top bar */
-.topbar{background:var(--ink);color:#98a4b0;font-size:12.5px;letter-spacing:.01em}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:38px}
-.topbar-note{display:flex;align-items:center;gap:8px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar-note svg{width:14px;height:14px;flex:0 0 auto;color:var(--red)}
-.topbar-links{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.topbar-links a,.topbar-links button{display:inline-flex;align-items:center;gap:6px;color:#dfe5eb;font-weight:600;font-size:12.5px;transition:color .2s}
-.topbar-links svg{width:14px;height:14px}
-.topbar-links a:hover,.topbar-links button:hover{color:#fff}
-.topbar-links .sep{width:1px;height:12px;background:#33404d}
-.copy-msg{color:#7ee0a1;font-size:11.5px;font-weight:700;margin-left:2px}
-
 /* ---------------------------------------------------------------- masthead */
+/* 2026-12-18: 맨 위 검은색 전화번호 줄(.topbar) 삭제, 흰색 헤더를 약 20% 키움(74→88px, 모바일 62→74px) */
 .mast{
   position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);
   backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);
@@ -64,21 +53,22 @@ svg{display:block}
 }
 .mast.is-scrolled{box-shadow:0 10px 30px rgba(11,16,21,.08)}
 .mast-in{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:var(--head-h);transition:min-height .25s}
-.mast.is-scrolled .mast-in{min-height:62px}
+.mast.is-scrolled .mast-in{min-height:74px}
+#products{scroll-margin-top:calc(var(--head-h) + 12px)}
 .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
-.brand-mark{width:40px;height:40px;color:var(--ink);transition:width .25s,height .25s}
-.mast.is-scrolled .brand-mark{width:34px;height:34px}
+.brand-mark{width:44px;height:44px;color:var(--ink);transition:width .25s,height .25s}
+.mast.is-scrolled .brand-mark{width:38px;height:38px}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
-.brand-text strong{font-size:19.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.brand-text strong{font-size:21px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
 .brand-text strong .at{color:var(--red)}
-.brand-text small{font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--steel);margin-top:4px;text-transform:uppercase}
+.brand-text small{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--steel);margin-top:4px;text-transform:uppercase}
 
 .nav{flex:1 1 auto;display:flex;justify-content:flex-end}
 .gnb{display:flex;align-items:center;gap:2px}
 .gnb > li{position:relative}
 .gnb > li > a,.gnb > li > .gnb-btn{
-  display:inline-flex;align-items:center;gap:5px;padding:10px 13px;border-radius:8px;
-  font-size:15px;font-weight:700;color:#2a333d;letter-spacing:-.01em;white-space:nowrap;transition:.18s;
+  display:inline-flex;align-items:center;gap:5px;padding:11px 14px;border-radius:8px;
+  font-size:15.5px;font-weight:700;color:#2a333d;letter-spacing:-.01em;white-space:nowrap;transition:.18s;
 }
 .gnb > li > a:hover,.gnb > li > .gnb-btn:hover{color:var(--red);background:var(--red-soft)}
 .gnb > li > a.is-on,.gnb > li > .gnb-btn.is-on{color:var(--red)}
@@ -96,7 +86,7 @@ svg{display:block}
 .mast-cta{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .btn-call{
   display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;
-  padding:12px 18px;border-radius:10px;font-size:14.5px;box-shadow:0 10px 22px rgba(214,40,40,.28);transition:.2s;
+  padding:13px 20px;border-radius:10px;font-size:15px;box-shadow:0 10px 22px rgba(214,40,40,.28);transition:.2s;
 }
 .btn-call svg{width:16px;height:16px}
 .btn-call:hover{background:var(--red-2);transform:translateY(-1px)}
@@ -564,18 +554,24 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 /* ---------------------------------------------------------------- responsive */
 @media (max-width:1180px){
   .gnb > li > a,.gnb > li > .gnb-btn{padding:10px 10px;font-size:14.5px}
-  .brand-text strong{font-size:18px}
+  .brand-text strong{font-size:19.5px}
   .patterns--3{grid-template-columns:repeat(2,1fr)}
   .patterns--five > .pattern{flex:0 1 calc((100% - 16px)/2)}
 }
 @media (max-width:1060px){
-  .topbar-note{display:none}
-  .topbar-in{justify-content:center;min-height:34px}
-  .menu-btn{display:inline-flex}
+  /* 2026-12-18: 모바일 헤더 = [전화 버튼(좌)] — [로고(정중앙)] — [☰ 메뉴(우)] */
+  .mast-in{
+    display:grid;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);
+    align-items:center;column-gap:10px;row-gap:0;justify-content:normal;
+  }
+  .mast-cta{display:contents}
+  .brand{grid-column:2;grid-row:1;justify-self:center;min-width:0}
+  .btn-call{grid-column:1;grid-row:1;justify-self:start}
+  .menu-btn{display:inline-flex;grid-column:3;grid-row:1;justify-self:end}
   .mast{backdrop-filter:none;background:#fff}
   .nav{
     position:fixed;top:0;right:0;bottom:0;left:auto;width:min(340px,88vw);height:100dvh;
-    display:block;background:#fff;padding:86px 20px 30px;overflow-y:auto;z-index:115;
+    display:block;background:#fff;padding:calc(var(--head-h) + 16px) 20px 30px;overflow-y:auto;z-index:115;
     transform:translateX(104%);transition:transform .3s ease;box-shadow:-20px 0 50px rgba(8,12,17,.25);
   }
   .nav.is-open{transform:none}
@@ -646,14 +642,14 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .stats-grid strong{font-size:clamp(15px,4.5vw,22px);letter-spacing:-.05em}
   .stats-grid strong em{font-size:10.5px;margin-left:2px}
   .stats-grid span{font-size:11px;margin-top:7px;letter-spacing:0}
-  :root{--head-h:62px}
-  .brand-mark{width:34px;height:34px}
-  .brand-text strong{font-size:16.5px}
-  .brand-text small{font-size:8px;letter-spacing:.14em}
-  .btn-call{padding:10px 13px;font-size:13px}
+  :root{--head-h:74px}
+  .brand{gap:10px}
+  .brand-mark{width:38px;height:38px}
+  .brand-text strong{font-size:17.5px}
+  .brand-text small{font-size:8.5px;letter-spacing:.1em}
+  .btn-call{padding:0;width:44px;height:44px;justify-content:center;font-size:13px}
+  .btn-call svg{width:17px;height:17px}
   .btn-call span{display:none}
-  .topbar{font-size:11.5px}
-  .topbar-links{gap:6px}
   .hero-stage{min-height:520px}
   .hero-inner{padding-top:36px;padding-bottom:56px}
   .hero-slide .hero-inner{padding-right:24px}
