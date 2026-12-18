@@ -244,21 +244,6 @@ svg{display:block}
 .case-info time{font-size:11.5px;font-weight:700;color:var(--steel);letter-spacing:.06em}
 .case-info h3{margin:7px 0 0;font-size:14px;line-height:1.5;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* customer center band */
-.cs-band{max-width:640px;margin:0 auto}
-.cs-panel{position:relative;overflow:hidden;background:var(--char);color:#fff;border-radius:var(--radius);padding:32px 30px 34px}
-.cs-panel::before{content:"";position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(214,40,40,.35),transparent 70%)}
-.cs-panel h3{font-size:15px;font-weight:800;letter-spacing:.16em;color:#ff8b7f;margin:0 0 14px;text-transform:uppercase}
-.cs-tel{display:inline-block;font-size:clamp(26px,2.9vw,34px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.1}
-.cs-tel:hover{color:#ff8b7f}
-.cs-hours{margin:10px 0 22px;font-size:13px;color:#a9b4c0}
-.cs-rows{display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
-.cs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:#c3ccd6}
-.cs-row b{color:#fff;font-weight:800}
-.copy-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.24);border-radius:7px;padding:6px 10px;font-size:11.5px;font-weight:700;color:#e7edf2;transition:.2s}
-.copy-btn:hover{background:rgba(255,255,255,.14)}
-.cs-panel .btn{margin-top:22px;width:100%}
-
 /* ---------------------------------------------------------------- page head */
 .pg-head{position:relative;overflow:hidden;background:var(--char);color:#fff;padding:62px 0 50px}
 .pg-head::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 14px)}
@@ -484,26 +469,29 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 
 /* ---------------------------------------------------------------- footer */
 .foot{background:var(--ink);color:#8e9aa6;font-size:13.5px;padding:56px 0 34px}
-/* 2026-12-18: 푸터 개편 — 설명·MENU·CONTACT 삭제, 그 자리에 '고객센터' 카드
-   PC: 좌측 로고·SNS / 우측 고객센터 카드 · 모바일: 로고 → 카드 → SNS */
-.foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);grid-template-areas:"brand cs" "sns cs";column-gap:56px;row-gap:24px;align-content:center;align-items:center;padding-bottom:34px;border-bottom:1px solid #212a34}
-.foot-brand{grid-area:brand;display:flex;justify-content:flex-start;min-width:0}
+/* 2026-12-18: 메인 중복 고객센터(.cs-panel) 삭제 + 푸터 고객센터를 카드 박스 없이 연출
+   PC: 좌측 로고·SNS | 우측 고객센터 2단(전화·상담버튼 / 연락처) · 모바일: 로고 → 고객센터 → SNS */
+.foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,54%);column-gap:64px;align-items:center;padding-bottom:38px;border-bottom:1px solid #1c2630}
+.foot-side{display:flex;flex-direction:column;gap:30px;min-width:0}
+.foot-brand{display:flex;justify-content:flex-start;min-width:0}
 .foot-brand .brand-mark{width:46px;height:46px;color:#fff}
 .foot-brand .brand-text strong{color:#fff;font-size:23px}
 .foot-brand .brand-text small{color:#6d7883}
 .foot h4{font-size:12px;font-weight:800;letter-spacing:.18em;color:#fff;margin:0 0 16px;text-transform:uppercase}
-.foot-cs{grid-area:cs;position:relative;overflow:hidden;background:var(--char);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:26px 28px 28px;color:#fff}
-.foot-cs::before{content:"";position:absolute;top:-58px;right:-46px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(214,40,40,.36),transparent 70%);pointer-events:none}
-.foot-cs h3{position:relative;margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.14em;color:#ff8b7f}
-.foot-cs-tel{position:relative;display:inline-block;font-size:clamp(26px,2.4vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.foot-cs{min-width:0;padding-left:52px;border-left:1px solid #1c2630;color:#fff}
+.foot-cs h3{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:12.5px;font-weight:800;letter-spacing:.18em;color:#ff8b7f}
+.foot-cs h3::before{content:"";flex:0 0 auto;width:20px;height:2px;border-radius:2px;background:var(--red)}
+.foot-cs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"tel rows" "hours rows" "btn rows";column-gap:40px;align-items:start}
+.foot-cs-tel{grid-area:tel;display:inline-block;justify-self:start;font-size:clamp(28px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#fff}
 .foot-cs-tel:hover{color:#ff8b7f}
-.foot-cs-hours{position:relative;margin:9px 0 18px;font-size:13px;color:#a9b4c0}
-.foot-cs-rows{position:relative;display:grid;gap:9px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
-.foot-cs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px;color:#c3ccd6}
-.foot-cs-row b{color:#fff;font-weight:800;text-align:right}
-.foot-cs-row a{color:#fff}
+.foot-cs-hours{grid-area:hours;margin:10px 0 0;font-size:13px;line-height:1.6;color:#93a0ac}
+.foot-cs-rows{grid-area:rows;display:grid;align-content:start;min-width:0}
+.foot-cs-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:0 0 10px;margin:0 0 10px;border-bottom:1px solid #1c2630;font-size:13px;color:#8e9aa6}
+.foot-cs-row:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.foot-cs-row b{color:#e8eef4;font-weight:700;text-align:right}
+.foot-cs-row a{color:#e8eef4}
 .foot-cs-row a:hover{color:#ff8b7f}
-.foot-cs .btn{margin-top:20px;width:100%;padding:15px 20px;box-shadow:0 14px 30px rgba(214,40,40,.34)}
+.foot-cs-btn{grid-area:btn;justify-self:start;margin-top:22px;padding:13px 24px;border-radius:10px;font-size:14.5px;box-shadow:0 10px 22px rgba(214,40,40,.24)}
 .foot address{font-style:normal;margin:26px 0 0;line-height:1.95;color:#77838f;font-size:12.5px}
 .foot address b{color:#a9b5c1;font-weight:700}
 .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px;font-size:12px;color:#63707c}
@@ -512,7 +500,7 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 .foot-bottom svg{width:13px;height:13px}
 
 /* SNS 바로가기 버튼 (푸터·모바일 메뉴 공통) */
-.foot-sns{grid-area:sns;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-sns{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .foot-sns h4{margin:0;flex:0 0 auto}
 .foot-sns-list{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sns-btn{
@@ -608,11 +596,19 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .tire-hero{gap:30px}
   .feature-block{gap:28px}
 }
+@media (max-width:1100px) and (min-width:601px){
+  /* 2026-12-18: 1024급 폭에서 우측 고객센터 두 칸이 좁아져 시간 문구가 두 줄로 꺾이지 않게 */
+  .foot-cs{padding-left:40px}
+  .foot-cs-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px}
+  .foot-cs-hours{font-size:12.5px;white-space:nowrap}
+}
 @media (max-width:960px){
-  /* 2026-12-18: 푸터가 두 칸으로는 좁아지는 폭 — 로고 → 고객센터 카드 → SNS 순으로 한 줄씩 */
-  .foot-top{grid-template-columns:1fr;grid-template-areas:"brand" "cs" "sns";row-gap:20px;align-content:start;align-items:stretch;padding-bottom:26px}
-  .foot-brand{justify-content:center}
-  .foot-sns{flex-direction:column;align-items:stretch;gap:12px}
+  /* 2026-12-18: 푸터가 두 칸으로는 좁아지는 폭 — 로고 → 고객센터 → SNS 순으로 한 줄씩 (카드 박스 없이 구분선으로만) */
+  .foot-top{grid-template-columns:1fr;grid-template-areas:"brand" "cs" "sns";row-gap:0;align-items:start;padding-bottom:26px}
+  .foot-side{display:contents}
+  .foot-brand{grid-area:brand;justify-content:center}
+  .foot-cs{grid-area:cs;padding:24px 0 0;border-left:0;border-top:1px solid #1c2630}
+  .foot-sns{grid-area:sns;flex-direction:column;align-items:stretch;gap:12px;padding-top:26px}
 }
 @media (max-width:860px){
   .section{padding:56px 0}
@@ -693,7 +689,6 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .case-grid{gap:12px}
   .case-info{padding:11px 12px 14px}
   .case-info h3{font-size:13px}
-  .cs-panel{padding:26px 22px 28px}
   .pg-head{padding:44px 0 36px}
   .board-top{flex-direction:column;align-items:stretch}
   .searchbox{width:100%;flex-wrap:nowrap;gap:6px}
@@ -714,18 +709,18 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .case-inline-photo + .case-inline-photo{margin-top:-10px}
   .chart-body{padding:8px}
   .foot{padding:42px 0 28px}
-  .foot-top{grid-template-columns:1fr;grid-template-areas:"brand" "cs" "sns";row-gap:18px;align-content:start;align-items:stretch;padding-bottom:24px}
-  .foot-brand{justify-content:center}
+  .foot-top{padding-bottom:24px}
   .foot-brand .brand-mark{width:38px;height:38px}
   .foot-brand .brand-text strong{font-size:18px}
-  .foot-cs{padding:22px 20px 24px;border-radius:14px}
-  .foot-cs h3{font-size:14px;margin-bottom:8px}
+  .foot-cs{padding-top:22px}
+  .foot-cs h3{margin-bottom:12px;font-size:12px}
+  .foot-cs-grid{grid-template-columns:1fr;grid-template-areas:"tel" "hours" "rows" "btn";column-gap:0}
   .foot-cs-tel{font-size:29px}
-  .foot-cs-hours{margin:8px 0 16px;font-size:12.5px}
-  .foot-cs-rows{padding-top:14px;gap:8px}
-  .foot-cs-row{font-size:13px}
-  .foot-cs .btn{margin-top:16px;padding:14px 16px;font-size:15px}
-  .foot-sns{flex-direction:column;align-items:stretch;gap:12px;padding:0}
+  .foot-cs-hours{margin-top:8px;font-size:12.5px}
+  .foot-cs-rows{margin-top:18px}
+  .foot-cs-row{font-size:13px;padding-bottom:9px;margin-bottom:9px}
+  .foot-cs-btn{justify-self:stretch;width:100%;margin-top:18px;padding:14px 16px;font-size:15px}
+  .foot-sns{flex-direction:column;align-items:stretch;gap:12px;padding-top:24px}
   .foot-sns-list{gap:8px}
   .sns-btn{padding:8px 12px 8px 10px;font-size:12px}
   .sns-btn svg{width:16px;height:16px}
