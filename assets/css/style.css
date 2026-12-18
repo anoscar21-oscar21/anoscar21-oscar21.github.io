@@ -630,8 +630,8 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .hero-actions .btn{flex:1 1 auto;padding:13px 16px;font-size:14px}
   .hero-nav{display:none}
   .hero-dots{bottom:18px}
-  /* 2026-12-18: 모바일에서는 4개 항목이 3+1로 어색하게 남지 않게 2×2 텍스트 목록으로 정돈 */
-  .hero-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:20px}
+  /* 2026-12-18: 모바일에서는 5개 항목이 자연스럽게 3+2 두 줄로 떨어지게 (좁은 화면은 자동 줄바꿈) */
+  .hero-chips{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:20px}
   .hero-chips li{font-size:13px;letter-spacing:0;white-space:nowrap}
   .hero-chips li::before{width:5px;height:5px;margin-right:7px}
   .section{padding:44px 0}
