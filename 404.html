@@ -35,7 +35,7 @@
     } else {
       dest = '/cases/';
     }
-  } else if (p === '/index.php' || p === '/main.php' || p === '/main.html') {
+  } else if (p === '/index.php' || p === '/main.php' || p === '/main.html' || p.indexOf('/main/') === 0) {
     dest = '/';
   } else if (p.indexOf('/company/') === 0) {
     var map = {
