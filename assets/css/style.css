@@ -529,6 +529,33 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 .sns-round:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .sns-band + .section{padding-top:46px}
 
+/* ---------------------------------------------------------------- open notice popup */
+/* 2026-12-21: 새 홈페이지 개설 공지 팝업 (메인 첫 방문, '오늘 하루 보지 않기' 지원) */
+html.notice-open,html.notice-open body{overflow:hidden}
+.open-notice{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,9,13,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.open-notice[hidden]{display:none}
+.open-notice-card{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow:auto;padding:34px 30px 24px;border-radius:18px;border:1px solid #2a3541;border-top:4px solid var(--red);background:linear-gradient(160deg,#18212b 0%,#0f151c 100%);color:#e9eef3;box-shadow:0 28px 70px rgba(0,0,0,.55)}
+.open-notice-x{position:absolute;top:12px;right:12px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #36424f;background:rgba(255,255,255,.04);color:#c6d0da;transition:.2s}
+.open-notice-x:hover,.open-notice-x:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.open-notice-x:focus-visible{outline:2px solid #ff7b7b;outline-offset:2px}
+.open-notice-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.22em;color:#ff7c72}
+.open-notice-kicker::before{content:"";width:22px;height:2px;background:var(--red)}
+.open-notice-title{margin:0 0 12px;padding-right:26px;font-size:25px;line-height:1.34;font-weight:900;letter-spacing:-.03em;color:#fff}
+.open-notice-title em{font-style:normal;color:#ff5a52}
+.open-notice-desc{margin:0 0 18px;font-size:14px;line-height:1.7;color:#b9c4ce}
+.open-notice-points{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.open-notice-points li{padding:7px 12px;border-radius:999px;border:1px solid #334050;background:rgba(255,255,255,.035);font-size:12.5px;font-weight:700;color:#dfe6ec}
+.open-notice-tel{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 16px;padding:13px 16px;border-radius:12px;background:var(--red);color:#fff;font-size:21px;font-weight:900;letter-spacing:-.01em;box-shadow:0 12px 26px rgba(214,40,40,.3);transition:.2s}
+.open-notice-tel svg{width:18px;height:18px;flex:0 0 auto}
+.open-notice-tel:hover{background:var(--red-2)}
+.open-notice-tel:focus-visible{outline:2px solid #ff9a93;outline-offset:2px}
+.open-notice-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.open-notice-today{padding:9px 2px;font-size:13px;font-weight:600;color:#9aa7b3;text-decoration:underline;text-underline-offset:3px}
+.open-notice-today:hover,.open-notice-today:focus-visible{color:#fff}
+.open-notice-ok{min-width:96px;padding:11px 20px;border-radius:10px;border:1px solid #3d4a58;background:#232e3a;color:#fff;font-size:14px;font-weight:800;transition:.2s}
+.open-notice-ok:hover,.open-notice-ok:focus-visible{background:#334253;border-color:#516173}
+.open-notice-today:focus-visible,.open-notice-ok:focus-visible{outline:2px solid #ff9a93;outline-offset:2px}
+
 /* ---------------------------------------------------------------- lightbox */
 .lightbox{position:fixed;inset:0;z-index:500;display:none;flex-direction:column;background:rgba(8,11,15,.95)}
 .lightbox.is-open{display:flex}
@@ -645,6 +672,17 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 @media (max-width:600px){
   .wrap{padding:0 16px}
   body{font-size:15px}
+  /* 2026-12-21: 개설 공지 팝업 — 390px 폰에서 화면을 다 덮지 않게 컴팩트하게 */
+  .open-notice{padding:14px}
+  .open-notice-card{max-width:360px;max-height:calc(100vh - 28px);padding:26px 20px 18px;border-radius:16px}
+  .open-notice-x{top:8px;right:8px;width:38px;height:38px}
+  .open-notice-title{padding-right:22px;font-size:21px;line-height:1.34}
+  .open-notice-desc{margin-bottom:14px;font-size:13px;line-height:1.65}
+  .open-notice-points{gap:6px;margin-bottom:16px}
+  .open-notice-points li{padding:6px 10px;font-size:11.5px}
+  .open-notice-tel{margin-bottom:12px;padding:11px 14px;font-size:19px}
+  .open-notice-today{font-size:12.5px}
+  .open-notice-ok{min-width:84px;padding:10px 16px;font-size:13.5px}
   /* 2026-12-18: 3등분 통계 — 좁은 화면에서도 3열 유지, 숫자·라벨 겹침 없이 */
   .stats-grid > div{padding:20px 6px}
   .stats-grid strong{font-size:clamp(15px,4.5vw,22px);letter-spacing:-.05em}

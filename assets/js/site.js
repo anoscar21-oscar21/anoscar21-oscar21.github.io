@@ -372,4 +372,42 @@
     if (state.q && (state.type === 'all' || state.type === 'content')) loadText(render); else render();
   }
 
+  /* ---------------------------------------------------------- 새 홈페이지 개설 공지 팝업
+     2026-12-21: 메인 첫 방문 시 1회 표시. '오늘 하루 보지 않기'는 자정까지 localStorage에 기억.
+     × · 닫기 · 바깥 클릭 · Esc 로 닫힌다. */
+  var openNotice = $('#openNotice');
+  if (openNotice) {
+    var NOTICE_KEY = 'atsolid.openNotice.hideUntil';
+    var hideUntil = 0;
+    try { hideUntil = parseInt(localStorage.getItem(NOTICE_KEY) || '0', 10) || 0; } catch (e) {}
+    if (hideUntil > (new Date()).getTime()) {
+      openNotice.hidden = true;
+    } else {
+      openNotice.hidden = false;
+      document.documentElement.classList.add('notice-open');
+      var closeNotice = function (rememberToday) {
+        openNotice.hidden = true;
+        document.documentElement.classList.remove('notice-open');
+        if (rememberToday) {
+          try {
+            var d = new Date();
+            var until = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0).getTime();
+            localStorage.setItem(NOTICE_KEY, String(until));
+          } catch (e) {}
+        }
+      };
+      $$('[data-notice-close]', openNotice).forEach(function (b) {
+        b.addEventListener('click', function () { closeNotice(false); });
+      });
+      var todayBtn = $('[data-notice-today]', openNotice);
+      if (todayBtn) todayBtn.addEventListener('click', function () { closeNotice(true); });
+      openNotice.addEventListener('click', function (e) {
+        if (e.target === openNotice) closeNotice(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!openNotice.hidden && e.key === 'Escape') closeNotice(false);
+      });
+    }
+  }
+
 })();
