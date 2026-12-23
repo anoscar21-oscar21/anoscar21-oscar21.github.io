@@ -80,7 +80,7 @@ svg{display:block}
   transition:.2s;z-index:40;
 }
 .has-sub:hover .submenu,.has-sub:focus-within .submenu{opacity:1;visibility:visible;transform:translateY(0)}
-.submenu a{display:block;padding:10px 13px;border-radius:8px;font-size:14.5px;font-weight:600;color:#3a4450}
+.submenu a{display:block;padding:10px 13px;border-radius:8px;font-size:14.5px;font-weight:600;color:#3a4450;white-space:nowrap}
 .submenu a:hover,.submenu a.is-on{background:var(--mist);color:var(--red)}
 
 .mast-cta{display:flex;align-items:center;gap:10px;flex:0 0 auto}
@@ -641,7 +641,7 @@ html.notice-open,html.notice-open body{overflow:hidden}
   .gnb > li > a,.gnb > li > .gnb-btn{display:flex;justify-content:space-between;width:100%;text-align:left;padding:15px 6px;font-size:16.5px;border-radius:0}
   .gnb > li > a.is-on::after{display:none}
   .submenu{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:0 0 10px 12px;min-width:0;border-radius:0}
-  .submenu a{padding:9px 6px;font-size:14.5px}
+  .submenu a{padding:9px 6px;font-size:14.5px;white-space:normal}
   .nav-close{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:18px;right:18px;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:15px;font-weight:700}
   .mobile-cs{display:block;margin-top:26px}
   .mobile-cs .btn{width:100%}
