@@ -852,3 +852,81 @@ html.notice-open,html.notice-open body{overflow:hidden}
   .hero-slide{transition:none}
   .tire-card,.case-card{transition:none}
 }
+
+/* ============================================================================
+   2026-12-27: 에이티지게차솔리드 60초 브랜드 CF — 메인 홍보 영상 섹션(다크) · 작업사례 영상 글
+   ========================================================================== */
+.promo-video{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.promo-video::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(560px 280px at 12% 0%,rgba(124,77,255,.22),rgba(124,77,255,0) 70%),
+             radial-gradient(520px 260px at 94% 100%,rgba(214,40,40,.16),rgba(214,40,40,0) 70%)}
+.promo-video .wrap{position:relative;z-index:1}
+.promo-video .sec-label{color:#ffb0a7}
+.promo-video .sec-title{color:#fff}
+.promo-video .sec-title em{color:#ff6a5c}
+.promo-video .sec-desc{color:#a9b5c1}
+.pv-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:26px;align-items:start}
+.pv-player{position:relative;width:100%;border-radius:16px;overflow:hidden;border:1px solid #263340;background:#000;
+  box-shadow:0 26px 60px rgba(0,0,0,.5);aspect-ratio:16/9}
+.pv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pv-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pv-thumb{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid #263340;background:#0e141b;
+  box-shadow:0 14px 34px rgba(0,0,0,.4);aspect-ratio:16/9}
+.pv-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.pv-thumb:hover img{transform:scale(1.04)}
+.pv-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,13,0) 45%,rgba(6,9,13,.62) 100%)}
+.pv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:62px;height:62px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:rgba(214,40,40,.92);color:#fff;
+  box-shadow:0 12px 28px rgba(0,0,0,.45);transition:.2s}
+.pv-play svg{width:26px;height:26px;margin-left:3px}
+.pv-thumb:hover .pv-play{background:var(--red-2);transform:translate(-50%,-50%) scale(1.06)}
+.pv-badge{position:absolute;left:12px;top:12px;z-index:2;background:rgba(11,16,21,.78);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.pv-points{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pv-points li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 14px;border-radius:10px;
+  background:var(--char);border:1px solid #1f2a35;font-size:13.5px;line-height:1.45}
+.pv-points strong{color:#fff;font-weight:800;letter-spacing:-.01em}
+.pv-points span{color:#93a0ad;font-size:12.5px;white-space:nowrap}
+.pv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.pv-call{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1 1 190px;padding:14px 18px;border-radius:11px;
+  background:var(--red);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 14px 30px rgba(214,40,40,.34);transition:.2s;white-space:nowrap}
+.pv-call svg{width:17px;height:17px}
+.pv-call b{font-weight:900;letter-spacing:.01em}
+.pv-call:hover{background:var(--red-2);transform:translateY(-2px)}
+.pv-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 170px;padding:14px 18px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.05);font-size:14.5px;font-weight:800;
+  transition:.2s;white-space:nowrap}
+.pv-more svg{width:16px;height:16px}
+.pv-more:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.pv-ghost{border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.06);white-space:nowrap}
+.pv-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff}
+/* 작업사례 글 본문 속 유튜브 임베드 (글 250번 60초 CF) */
+.case-video{max-width:860px;margin:8px auto 26px}
+.case-video-frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;
+  aspect-ratio:16/9;box-shadow:0 14px 34px rgba(11,16,21,.16)}
+.case-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.case-video figcaption{margin-top:10px;font-size:14.5px;line-height:1.68;color:var(--muted);text-align:center}
+.case-video figcaption strong{font-weight:600;color:var(--muted)}
+@media (max-width:960px){
+  .pv-grid{grid-template-columns:1fr;gap:20px}
+  .pv-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-items:start}
+  .pv-thumb{grid-column:1;grid-row:1 / span 2}
+  .pv-points{grid-column:2;grid-row:1}
+  .pv-actions{grid-column:2;grid-row:2;margin-top:0}
+  .pv-points li{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px}
+  .pv-points span{white-space:normal}
+  .pv-call,.pv-more{flex:1 1 100%}
+}
+@media (max-width:600px){
+  .promo-video{padding:46px 0}
+  .pv-side{display:flex;flex-direction:column;gap:12px}
+  .pv-points li{flex-direction:row;align-items:baseline;gap:10px;padding:10px 12px}
+  .pv-points span{white-space:nowrap}
+  .pv-play{width:52px;height:52px}
+  .pv-play svg{width:22px;height:22px}
+  .pv-badge{left:10px;top:10px;font-size:10.5px;padding:4px 9px}
+  .case-video{margin:4px auto 18px}
+  .case-video-frame{border-radius:10px}
+  .case-video figcaption{font-size:13.5px}
+}
