@@ -897,3 +897,47 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .case-yt-btn{width:100%;padding:12px 16px}
   .case-yt-frame{border-radius:10px}
 }
+
+/* ---------------------------------------------------------------- 2027 새해 인사 팝업 (#newYear2027Popup) */
+/* 2027-01-02: 2027-01-01 ~ 2027-02-11(KST) 메인 첫 방문 시 자동 표시 — 밝고 따뜻한 새해 인사 카드 */
+html.ny-pop-open,html.ny-pop-open body{overflow:hidden}
+.ny-pop{position:fixed;inset:0;z-index:480;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,12,18,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ny-pop[hidden]{display:none}
+.ny-pop-card{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 40px);overflow:auto;border-radius:20px;border-top:4px solid var(--red);background:#fff;color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+.ny-pop-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d5dbe1;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 4px 12px rgba(11,16,21,.16);transition:.2s}
+.ny-pop-x:hover,.ny-pop-x:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.ny-pop-x:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ny-pop-visual{position:relative;background:#f0f0f0;line-height:0}
+.ny-pop-visual img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.ny-pop-visual::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff);pointer-events:none}
+.ny-pop-body{padding:20px 26px 20px;text-align:center}
+.ny-pop-kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--red)}
+.ny-pop-kicker::before,.ny-pop-kicker::after{content:"";width:18px;height:2px;background:var(--red);opacity:.75}
+.ny-pop-title{margin:0 0 10px;font-size:24px;line-height:1.36;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.ny-pop-title em{font-style:normal;color:var(--red)}
+.ny-pop-desc{margin:0 0 6px;font-size:14.5px;line-height:1.72;color:var(--text)}
+.ny-pop-sign{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--muted)}
+.ny-pop-tel{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0 0 12px;padding:13px 16px;border-radius:12px;background:var(--red);color:#fff;font-size:20px;font-weight:900;letter-spacing:-.01em;box-shadow:0 12px 26px rgba(214,40,40,.28);transition:.2s}
+.ny-pop-tel svg{width:19px;height:19px;flex:0 0 auto}
+.ny-pop-tel:hover,.ny-pop-tel:focus-visible{background:var(--red-2);color:#fff}
+.ny-pop-tel:focus-visible{outline:2px solid #ff9a93;outline-offset:2px}
+.ny-pop-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ny-pop-today{padding:9px 2px;font-size:13px;font-weight:600;color:#78838f;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.ny-pop-today:hover,.ny-pop-today:focus-visible{color:var(--ink)}
+.ny-pop-ok{min-width:92px;padding:10px 20px;border-radius:10px;background:var(--char);color:#fff;font-size:14px;font-weight:800;transition:.2s}
+.ny-pop-ok:hover,.ny-pop-ok:focus-visible{background:var(--char-2)}
+.ny-pop-today:focus-visible,.ny-pop-ok:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:600px){
+  .ny-pop{padding:12px}
+  .ny-pop-card{max-width:372px;max-height:calc(100dvh - 24px);border-radius:18px}
+  .ny-pop-x{top:10px;right:10px;width:38px;height:38px}
+  .ny-pop-visual::after{height:24px}
+  .ny-pop-body{padding:16px 20px 16px}
+  .ny-pop-kicker{margin-bottom:7px;font-size:10.5px}
+  .ny-pop-title{margin-bottom:8px;font-size:22px;line-height:1.34}
+  .ny-pop-desc{font-size:13.5px;line-height:1.66}
+  .ny-pop-sign{margin-bottom:13px;font-size:12.5px}
+  .ny-pop-tel{margin-bottom:10px;padding:12px 14px;font-size:19px}
+  .ny-pop-today{font-size:12.5px}
+  .ny-pop-ok{min-width:84px;padding:10px 16px;font-size:13.5px}
+}

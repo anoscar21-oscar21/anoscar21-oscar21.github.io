@@ -372,4 +372,48 @@
     if (state.q && (state.type === 'all' || state.type === 'content')) loadText(render); else render();
   }
 
+  /* ---------------------------------------------------------- 2027 새해 인사 팝업 (#newYear2027Popup)
+     2027-01-02: 메인 첫 방문 시 자동 표시. 한국시간(KST, +09:00) 기준
+       2027-01-01 00:00:00 ~ 2027-02-11 23:59:59 에만 열리고, 2027-02-12 00:00:00 부터는 열리지 않는다.
+     '오늘 하루 보지 않기'는 다음 날 0시(KST)까지 localStorage에 기억.
+     × · 닫기 · 바깥 어두운 배경 클릭 · Esc 로 닫힌다. */
+  var nyPop = $('#newYear2027Popup');
+  if (nyPop) {
+    var NY_START = Date.parse('2027-01-01T00:00:00+09:00');
+    var NY_END = Date.parse('2027-02-11T23:59:59+09:00');
+    var NY_KEY = 'atsolid.newYear2027.hideUntil';
+    var nyNow = (new Date()).getTime();
+    var nyHideUntil = 0;
+    try { nyHideUntil = parseInt(localStorage.getItem(NY_KEY) || '0', 10) || 0; } catch (e) {}
+    if (nyNow >= NY_START && nyNow <= NY_END && nyHideUntil <= nyNow) {
+      nyPop.hidden = false;
+      document.documentElement.classList.add('ny-pop-open');
+      var closeNyPop = function (rememberToday) {
+        nyPop.hidden = true;
+        document.documentElement.classList.remove('ny-pop-open');
+        if (rememberToday) {
+          try {
+            // 한국시간 다음 날 0시까지 숨김 (기기 시간대와 무관하게 KST 자정 계산)
+            var kst = new Date(nyNow + 9 * 3600 * 1000);
+            var until = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + 1) - 9 * 3600 * 1000;
+            localStorage.setItem(NY_KEY, String(until));
+          } catch (e) {}
+        }
+      };
+      $$('[data-ny-close]', nyPop).forEach(function (b) {
+        b.addEventListener('click', function () { closeNyPop(false); });
+      });
+      var nyToday = $('[data-ny-today]', nyPop);
+      if (nyToday) nyToday.addEventListener('click', function () { closeNyPop(true); });
+      nyPop.addEventListener('click', function (e) {
+        if (e.target === nyPop) closeNyPop(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!nyPop.hidden && e.key === 'Escape') closeNyPop(false);
+      });
+    } else {
+      nyPop.hidden = true;
+    }
+  }
+
 })();
