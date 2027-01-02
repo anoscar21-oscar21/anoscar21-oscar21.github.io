@@ -507,6 +507,15 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
 /* 2027-01-02: 도면 갤러리 13장(3피스 림 도면 추가) — PC 3×4+1 · 모바일 2×6+1 가운데 정렬 */
 .photo-grid--thirteen{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .photo-grid--thirteen > button{flex:0 1 calc((100% - 24px)/3);width:auto;min-width:0}
+/* 2027-01-02(2차): 휠·림 제작 도면 아래 제작 세트 4개 — 세트별 제목 + 3장/2장 카드 그룹 */
+.photo-sets{display:grid;gap:30px;padding:26px 0 8px}
+.photo-set{border-top:1px solid var(--line);padding-top:20px}
+.photo-set-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.photo-set-title{position:relative;padding-left:15px;margin:0;font-size:clamp(16px,1.7vw,20px);font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.32}
+.photo-set-title::before{content:"";position:absolute;left:0;top:.16em;width:5px;height:1.05em;background:var(--red);border-radius:2px}
+.photo-set-sub{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.photo-grid--set{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px;padding:0}
+.photo-grid--set > button{flex:0 1 calc((100% - 24px)/3);width:auto;min-width:0}
 .notice-box{margin:24px 0 6px;padding:16px 18px;background:var(--mist);border:1px dashed var(--line-2);border-radius:10px;color:var(--text);font-size:14.5px;line-height:1.7}
 .case-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:32px 0 0;padding-top:26px;border-top:1px solid var(--line)}
 .case-nav a{display:block;border:1px solid var(--line);border-radius:10px;padding:15px 18px;font-size:14.5px;font-weight:700;color:var(--ink);transition:.2s}
@@ -781,6 +790,11 @@ table.spec-table .how{font-weight:800;color:var(--red);letter-spacing:.02em;font
   .photo-grid--twelve > button{flex-basis:calc((100% - 8px)/2)}
   .photo-grid--thirteen{gap:8px}
   .photo-grid--thirteen > button{flex-basis:calc((100% - 8px)/2)}
+  .photo-sets{gap:22px;padding:20px 0 4px}
+  .photo-set{padding-top:16px}
+  .photo-set-head{gap:8px;margin-bottom:10px}
+  .photo-grid--set{gap:8px}
+  .photo-grid--set > button{flex-basis:calc((100% - 8px)/2)}
   .case-body{padding-top:22px;font-size:15.5px;line-height:1.85}
   .case-body p{margin:0 0 8px}
   .case-inline-photo{margin:18px auto 20px;border-radius:10px}
