@@ -960,3 +960,31 @@ html.ny-pop-open,html.ny-pop-open body{overflow:hidden}
   .ny-pop-today{font-size:12.5px}
   .ny-pop-ok{min-width:84px;padding:10px 16px;font-size:13.5px}
 }
+
+/* ---------------------------------------------------------------- 2027-01-02 카카오톡 채널 상담 플로팅 버튼 */
+/* 정귀수님 요청 '홈피 달아줘' — 카카오 브랜드 노랑(#FEE500) + 진한 말풍선(#191919). 모든 페이지 공통(page() 템플릿).
+   z-index 105: 헤더(120)보다 아래, 모바일 메뉴 열림(.nav-shade 110 · .nav 115)·새해 팝업(480)·라이트박스(500)보다 위에 깔려
+   메뉴/팝업이 열리면 자연스럽게 가려진다. */
+.kakao-float{
+  position:fixed;right:22px;bottom:24px;z-index:105;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 20px 13px 15px;border-radius:999px;
+  background:#FEE500;color:#191919;border:1px solid rgba(25,25,25,.14);
+  font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  box-shadow:0 14px 30px rgba(11,16,21,.22),0 2px 6px rgba(11,16,21,.12);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.kakao-float:hover,.kakao-float:focus-visible{background:#ffdc00;transform:translateY(-2px);box-shadow:0 18px 36px rgba(11,16,21,.26),0 2px 6px rgba(11,16,21,.12)}
+.kakao-float:focus-visible{outline:3px solid #191919;outline-offset:2px}
+.kakao-float-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.kakao-float-ico svg{width:22px;height:22px}
+.kakao-float-txt{display:inline-block}
+/* 푸터 맨 아래 '맨 위로'·저작권 줄이 플로팅 버튼에 가리지 않게 자리를 비워 둔다 */
+@media (min-width:601px){
+  .foot-bottom{padding-right:158px}
+}
+@media (max-width:600px){
+  .kakao-float{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:7px;padding:12px 17px 12px 13px;font-size:14px;box-shadow:0 10px 24px rgba(11,16,21,.26),0 2px 5px rgba(11,16,21,.14)}
+  .kakao-float-ico svg{width:20px;height:20px}
+  .foot{padding-bottom:88px}
+}
